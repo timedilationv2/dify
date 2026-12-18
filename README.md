@@ -1,3 +1,7 @@
+**[Ember CMS support assistant · Dify tutorial and acceptance tests](EMBER-LAB.md)**
+
+This fork documents a retrieval exercise. The original Dify project follows below.
+
 <h1 align="center">Build AI agents and workflows with Dify</h1>
 
 <p align="center">Use Dify’s open-source visual editor to connect models, tools, and data. Publish a web app or API.</p>
