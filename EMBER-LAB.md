@@ -1,3 +1,11 @@
+## Try the baseline first
+
+[Workflow YAML](ember-support.yml) · [Six local tests](test_ember.py) · [Source handbook](https://timedilationv2.github.io/ember-cms/)
+
+Download the raw YAML and import it as a DSL file in Dify Studio. Run with “I stopped Ember yesterday. How do I reopen it?” Check for the restart command and a link to the publishing section. To reproduce the local checks, run `python3 test_ember.py` from this trusted checkout. The script executes the embedded Python node.
+
+**Verification scope** — Six local cases passed. The test checks graph connections, answer fragments and section anchors. Import and execution inside Dify remain unverified. This baseline matches phrases using Python. It makes no model calls and cannot discover new procedures from edited books. Compare it with the retrieval experiment below.
+
 # Can a support assistant tell a restart from a rebuild?
 
 A Dify retrieval lab using [Ember's public operations handbook](https://github.com/timedilationv2/ember-cms/blob/ember/docs/handbook.md). This is a reproducible exercise. No model scores have been collected.
