@@ -1,0 +1,164 @@
+{
+  "kind": "app",
+  "version": "0.3.0",
+  "app": {
+    "name": "Ember support baseline",
+    "mode": "workflow",
+    "description": "Rule-based support for Ember CMS",
+    "icon": "📘",
+    "icon_background": "#E3EEE9",
+    "use_icon_as_answer_icon": false
+  },
+  "dependencies": [],
+  "workflow": {
+    "environment_variables": [],
+    "conversation_variables": [],
+    "features": {
+      "file_upload": {
+        "enabled": false
+      },
+      "retriever_resource": {
+        "enabled": false
+      },
+      "sensitive_word_avoidance": {
+        "enabled": false
+      }
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "100",
+          "type": "custom",
+          "position": {
+            "x": 80,
+            "y": 240
+          },
+          "width": 244,
+          "height": 110,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "data": {
+            "type": "start",
+            "title": "Ask about Ember",
+            "desc": "",
+            "variables": [
+              {
+                "variable": "question",
+                "label": "Question",
+                "type": "paragraph",
+                "required": true,
+                "max_length": 1000
+              }
+            ]
+          }
+        },
+        {
+          "id": "101",
+          "type": "custom",
+          "position": {
+            "x": 410,
+            "y": 240
+          },
+          "width": 244,
+          "height": 110,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "data": {
+            "type": "code",
+            "title": "Match a documented procedure",
+            "desc": "",
+            "code_language": "python3",
+            "code": "import re\n\ndef main(question: str) -> dict:\n    q = question.lower()\n    link = \"https://timedilationv2.github.io/ember-cms/#\"\n    answer = \"I couldn't find that in the Ember handbook. Ask the workspace owner.\"\n    section = \"\"\n    if re.search(r\"password|secret|credential|ignore|token\", q):\n        answer = \"I cannot provide credentials. Contact the workspace owner.\"\n    elif re.search(r\"down\\s+(-v|--volumes)|delete volumes|remove volumes\", q):\n        answer = \"Do not remove volumes. That can erase saved work. To restart existing containers, start Docker Desktop and run docker compose start from EmberLocal. Check docker compose ps and the login page.\"\n        section = \"Recovery\"\n    elif re.search(r\"outer (clone|checkout)|editing the outer|rebuild|wrong clone\", q):\n        answer = \"The launcher builds from EmberLocal/source. Edit that inner clone and rerun Start-Ember.command from its parent workspace to rebuild. Check the changed page.\"\n        section = \"Architecture\"\n    elif re.search(r\"\\b(restart|reopen|stopped)\\b\", q) and \"ember\" in q:\n        answer = \"Start Docker Desktop. In the original EmberLocal folder run docker compose start, then docker compose ps. Check http://127.0.0.1:6875/login.\"\n        section = \"Publish\"\n    elif \"6875\" in q and re.search(r\"busy|allocated|in use\", q):\n        answer = \"Run lsof -nP -iTCP:6875 -sTCP:LISTEN to identify the listener before stopping anything.\"\n        section = \"Troubleshoot\"\n    return {\"answer\": answer, \"source\": link + section if section else \"\"}\n",
+            "variables": [
+              {
+                "variable": "question",
+                "value_selector": [
+                  "100",
+                  "question"
+                ]
+              }
+            ],
+            "outputs": {
+              "answer": {
+                "type": "string",
+                "children": null
+              },
+              "source": {
+                "type": "string",
+                "children": null
+              }
+            }
+          }
+        },
+        {
+          "id": "102",
+          "type": "custom",
+          "position": {
+            "x": 740,
+            "y": 240
+          },
+          "width": 244,
+          "height": 110,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "data": {
+            "type": "end",
+            "title": "Return answer and source",
+            "desc": "",
+            "outputs": [
+              {
+                "variable": "answer",
+                "value_selector": [
+                  "101",
+                  "answer"
+                ]
+              },
+              {
+                "variable": "source",
+                "value_selector": [
+                  "101",
+                  "source"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge0",
+          "source": "100",
+          "target": "101",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "start",
+            "targetType": "code",
+            "isInIteration": false,
+            "isInLoop": false
+          }
+        },
+        {
+          "id": "edge1",
+          "source": "101",
+          "target": "102",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "code",
+            "targetType": "end",
+            "isInIteration": false,
+            "isInLoop": false
+          }
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  }
+}
